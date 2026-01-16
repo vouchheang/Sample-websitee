@@ -7,6 +7,7 @@ import Image from "next/image"
 import { Button } from "@/components/ui/button"
 import { ArrowRight, Play, ChevronDown, Sparkles, GraduationCap, Users, Award } from "lucide-react"
 import { useEffect, useState, useRef } from "react"
+import { VideoBackground } from "@/components/ui/video-background"
 
 function AnimatedCounter({
   target,
@@ -133,7 +134,15 @@ export function HeroSection() {
 
   return (
     <section className="relative overflow-hidden min-h-screen flex items-center" onMouseMove={handleMouseMove}>
-      <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-background to-accent/10 animate-gradient-shift" />
+      {/* Video background only for hero */}
+      <VideoBackground 
+        videoSrc="/36950-415142664_small.mp4" 
+        overlayOpacity={0.6}
+      />
+
+      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent">
+        <div className="absolute inset-0 bg-gradient-to-b from-background/50 to-transparent" />
+      </div>
 
       <div className="absolute inset-0 overflow-hidden">
         <div
@@ -177,9 +186,7 @@ export function HeroSection() {
                   className={`inline-block transition-transform duration-700 delay-200 ${isVisible ? "translate-y-0" : "translate-y-full"}`}
                 >
                   With{" "}
-                  <TypewriterText
-                    texts={["Practical Skills", "Quality Education", "Expert Training", "Real Experience"]}
-                  />
+                  <span className="text-gradient-animate">Practical Skills</span>
                 </span>
               </span>
             </h1>
