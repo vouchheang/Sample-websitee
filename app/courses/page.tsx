@@ -44,11 +44,6 @@ export default function CoursesPage() {
                 return (
                   <Card key={course.slug} className="overflow-hidden group hover:shadow-lg transition-shadow">
                     <div className="relative h-48 overflow-hidden">
-                      <img
-                        src={course.image || "/placeholder.svg"}
-                        alt={course.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                      />
                       <div className="absolute top-4 left-4 bg-primary text-primary-foreground px-3 py-1 rounded-full text-sm font-medium">
                         {course.duration}
                       </div>
@@ -101,7 +96,7 @@ export default function CoursesPage() {
           <div className="mx-auto max-w-7xl px-6 lg:px-8">
             <div className="text-center">
               <h2 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-                Why Study at TechVoc Institute?
+                Why Study at CITA Institute?
               </h2>
             </div>
             <div className="mt-12 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">

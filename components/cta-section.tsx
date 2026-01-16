@@ -54,10 +54,7 @@ export function CTASection() {
         {/* Grid pattern */}
         <div
           className="absolute inset-0 opacity-10"
-          style={{
-            backgroundImage: `linear-gradient(rgba(255,255,255,0.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.1) 1px, transparent 1px)`,
-            backgroundSize: "50px 50px",
-          }}
+         
         />
 
         {/* Animated lines */}
@@ -65,26 +62,14 @@ export function CTASection() {
           <div
             key={i}
             className="absolute h-px bg-gradient-to-r from-transparent via-primary-foreground/20 to-transparent animate-shimmer"
-            style={{
-              top: `${20 + i * 15}%`,
-              left: 0,
-              right: 0,
-              animationDelay: `${i * 0.5}s`,
-            }}
+            
           />
         ))}
       </div>
 
       <div className="mx-auto max-w-7xl px-6 lg:px-8 relative">
         <div className="text-center">
-          {/* Badge */}
-          <div
-            className={`inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary-foreground/10 backdrop-blur-sm text-primary-foreground text-sm font-medium mb-8 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
-          >
-            <Sparkles className="w-4 h-4 animate-pulse" />
-            Limited seats available for 2024-2025
-          </div>
-
+        
           {/* Heading */}
           <h2
             className={`text-3xl font-bold tracking-tight text-primary-foreground sm:text-4xl lg:text-5xl text-balance transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
@@ -136,7 +121,7 @@ export function CTASection() {
           </div>
 
           {/* CTA Buttons */}
-          <div
+          {/* <div
             className={`mt-12 flex flex-col sm:flex-row gap-4 justify-center transition-all duration-700 delay-400 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-4"}`}
           >
             <Button
@@ -164,7 +149,7 @@ export function CTASection() {
                 Contact Us
               </Link>
             </Button>
-          </div>
+          </div> */}
 
           {/* Trust badges */}
           <div

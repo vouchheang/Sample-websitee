@@ -59,12 +59,12 @@ export function Header() {
               />
             </div>
             <div className="hidden sm:block">
-              <span className="text-lg font-bold text-primary block leading-tight">CITA</span>
-              <span className="text-xs text-muted-foreground leading-tight">
+              {/* <span className="text-lg font-bold text-primary block leading-tight">CITA</span> */}
+              <b><span className="text-xs text-muted-foreground leading-tight">
                 Cambodia Institute of
                 <br />
                 Technology & Agriculture
-              </span>
+              </span></b>
             </div>
           </Link>
         </div>
