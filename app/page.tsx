@@ -12,10 +12,10 @@ export default function HomePage() {
       <Header />
       <main className="flex-1">
         <HeroSection />
-        <OverviewSection />
-        <FeaturedCourses />
-        <TestimonialsSection />
-        <CTASection />
+          <OverviewSection />
+          <FeaturedCourses />
+          <TestimonialsSection />
+          <CTASection />
       </main>
       <Footer />
     </div>
