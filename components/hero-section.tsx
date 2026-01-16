@@ -137,34 +137,22 @@ export function HeroSection() {
       {/* Video background only for hero */}
       <VideoBackground 
         videoSrc="/36950-415142664_small.mp4" 
-        overlayOpacity={0.6}
+        overlayOpacity={0.5}
       />
 
-      <div className="absolute inset-0 bg-gradient-to-r from-background/95 via-background/80 to-transparent">
-        <div className="absolute inset-0 bg-gradient-to-b from-background/50 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-r from-background/85 via-background/60 to-transparent">
+        <div className="absolute inset-0 bg-gradient-to-b from-background/10 to-transparent" />
       </div>
 
-      <div className="absolute inset-0 overflow-hidden">
-        <div
-          className="absolute -top-40 -right-40 w-96 h-96 bg-primary/10 rounded-full blur-3xl animate-morph"
-          style={{ transform: `translate(${mousePosition.x * 2}px, ${mousePosition.y * 2}px)` }}
-        />
-        <div
-          className="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-accent/10 rounded-full blur-3xl animate-morph animation-delay-500"
-          style={{ transform: `translate(${-mousePosition.x * 2}px, ${-mousePosition.y * 2}px)` }}
-        />
-        <div className="absolute top-1/4 right-1/4 w-72 h-72 bg-primary/5 rounded-full blur-2xl animate-pulse animation-delay-1000" />
-      </div>
+      
 
-      <FloatingParticles />
-
-      <div className="relative mx-auto max-w-7xl px-6 py-20 lg:px-8 w-full">
+      <div className="relative mx-auto max-w-7xl px-2 py-20 lg:px-8 w-full">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left content */}
           <div
             className={`transition-all duration-1000 ${isVisible ? "opacity-100 translate-x-0" : "opacity-0 -translate-x-10"}`}
           >
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 hover-glow cursor-default group">
+            <div className="inline-flex items-center gap-2 px-4  rounded-full bg-primary/10 text-primary text-sm font-medium mb-6 hover-glow cursor-default group">
               <Sparkles className="w-4 h-4 animate-pulse" />
               <span className="relative">
                 Enrollment Open for 2024-2025
@@ -218,7 +206,7 @@ export function HeroSection() {
                 size="lg"
                 variant="outline"
                 asChild
-                className="group transition-all duration-300 hover:scale-105 bg-transparent hover:bg-primary/5"
+                className="group transition-all duration-300 hover:scale-105 bg-blue hover:bg-primary/2"
               >
                 <Link href="/courses">
                   <Play className="mr-2 h-4 w-4 transition-transform group-hover:scale-125" />

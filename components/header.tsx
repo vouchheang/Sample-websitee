@@ -3,20 +3,30 @@
 import Link from "next/link"
 import Image from "next/image"
 import { useState } from "react"
-import { Menu, X, Phone, Mail } from "lucide-react"
+import { Menu, X, Phone, Mail, ChevronDown } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 const navigation = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Courses", href: "/courses" },
+  { name: "Courses", href: "/courses", hasDropdown: true },
   { name: "Admissions", href: "/admissions" },
   { name: "News", href: "/news" },
   { name: "Contact", href: "/contact" },
 ]
 
+const coursesDropdown = [
+  { name: "Agriculture", href: "/courses/agriculture" },
+  { name: "Technology", href: "/courses/technology" },
+  { name: "Construction", href: "/courses/construction" },
+  { name: "Automotive Mechanic", href: "/courses/mechanic" },
+  { name: "Electrical", href: "/courses/electrical" },
+  { name: "Manufacturing", href: "/courses/manufacturing" },
+]
+
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [coursesDropdownOpen, setCoursesDropdownOpen] = useState(false)
 
   return (
     <header className="sticky top-0 z-50 bg-background border-b border-border shadow-sm">
@@ -34,13 +44,19 @@ export function Header() {
               </span>
             </div>
             <div className="hidden md:flex items-center gap-4">
-              <Link href="/admissions" className="hover:underline transition-all hover:text-accent">
-                Apply Online
-              </Link>
+              <div className="hidden md:flex items-center gap-4">
+              <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <span className="text-xs">🇰🇭</span>
+                <span className="text-sm">ខ្មែរ</span>
+              </button>
               <span>|</span>
-              <Link href="/contact" className="hover:underline transition-all hover:text-accent">
-                Student Portal
-              </Link>
+              <button className="flex items-center gap-2 hover:opacity-80 transition-opacity">
+                <span className="text-xs">🇬🇧</span>
+                <span className="text-sm">English</span>
+              </button>
+            </div>
+              
+             
             </div>
           </div>
         </div>
@@ -82,13 +98,47 @@ export function Header() {
 
         <div className="hidden md:flex md:gap-x-1 lg:gap-x-2">
           {navigation.map((item) => (
-            <Link
-              key={item.name}
-              href={item.href}
-              className="text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 px-4 py-2 rounded-md"
-            >
-              {item.name}
-            </Link>
+            <div key={item.name} className="relative">
+              {item.hasDropdown ? (
+                <div
+                  className="flex items-center text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 px-4 py-2 rounded-md cursor-pointer"
+                  onMouseEnter={() => setCoursesDropdownOpen(true)}
+                  onMouseLeave={() => setCoursesDropdownOpen(false)}
+                >
+                  <Link href={item.href} className="flex items-center gap-2">
+                    {item.name}
+                    <ChevronDown className="h-3.5 w-3.5 transition-transform duration-200" />
+                  </Link>
+                </div>
+              ) : (
+                <Link
+                  href={item.href}
+                  className="text-sm font-medium text-foreground hover:text-primary hover:bg-primary/5 transition-all duration-300 px-4 py-2 rounded-md"
+                >
+                  {item.name}
+                </Link>
+              )}
+              
+              {item.hasDropdown && coursesDropdownOpen && (
+                <div 
+                  className="absolute top-full left-0 mt-2 w-48 bg-background border border-border rounded-lg shadow-lg overflow-hidden z-50"
+                  onMouseEnter={() => setCoursesDropdownOpen(true)}
+                  onMouseLeave={() => setCoursesDropdownOpen(false)}
+                >
+                  <div className="py-2">
+                    {coursesDropdown.map((course) => (
+                      <Link
+                        key={course.name}
+                        href={course.href}
+                        className="block px-4 py-2.5 text-sm text-foreground hover:bg-secondary hover:text-primary transition-colors duration-150"
+                      >
+                        {course.name}
+                      </Link>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
           ))}
         </div>
 
@@ -128,14 +178,40 @@ export function Header() {
               <div className="-my-6 divide-y divide-border">
                 <div className="space-y-2 py-6">
                   {navigation.map((item, index) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      className={`-mx-3 block rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-secondary animate-slide-in-left animation-delay-${(index + 1) * 100}`}
-                      onClick={() => setMobileMenuOpen(false)}
-                    >
-                      {item.name}
-                    </Link>
+                    <div key={item.name}>
+                      {item.hasDropdown ? (
+                        <div>
+                          <Link
+                            href={item.href}
+                            className="-mx-3 block rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-secondary animate-slide-in-left animation-delay-100"
+                            onClick={() => setMobileMenuOpen(false)}
+                          >
+                            {item.name}
+                          </Link>
+                          <div className="ml-4 mt-2 space-y-1">
+                            {coursesDropdown.map((course) => (
+                              <Link
+                                key={course.name}
+                                href={course.href}
+                                className="-mx-3 block rounded-lg px-3 py-2 text-sm text-muted-foreground hover:bg-secondary animate-slide-in-left"
+                                onClick={() => setMobileMenuOpen(false)}
+                              >
+                                {course.name}
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      ) : (
+                        <Link
+                          key={item.name}
+                          href={item.href}
+                          className={`-mx-3 block rounded-lg px-3 py-3 text-base font-medium text-foreground hover:bg-secondary animate-slide-in-left animation-delay-${(index + 1) * 100}`}
+                          onClick={() => setMobileMenuOpen(false)}
+                        >
+                          {item.name}
+                        </Link>
+                      )}
+                    </div>
                   ))}
                 </div>
                 <div className="py-6 space-y-3">
